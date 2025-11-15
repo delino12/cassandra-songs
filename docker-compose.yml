@@ -1,0 +1,16 @@
+version: '3.9'
+services:
+  cassandra:
+    image: cassandra:latest
+    container_name: cassandra
+    environment:
+      CASSANDRA_AUTHENTICATOR: PasswordAuthenticator
+      CASSANDRA_AUTHORIZER: CassandraAuthorizer
+      CASSANDRA_ROLE_MANAGER: CassandraRoleManager
+    ports:
+      - "9042:9042"
+    healthcheck:
+      test: ["CMD", "cqlsh", "-u", "cassandra", "-p", "MTc1NjctZWtwb3Rv", "-e", "describe keyspaces"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
